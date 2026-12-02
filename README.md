@@ -3,7 +3,7 @@
 Catail Studio'nun bütün uygulamalarını tek pencereden kurmak, açmak, güncellemek ve kaldırmak için küçük bir Windows aracı.
 Hiçbir zaman zorunlu değildir: her uygulama kendi başına indirilip kurulabilir ve Launcher olmadan eksiksiz çalışır.
 
-- Ücretsiz ve açık kaynak (MIT). Hesap yok, telemetri yok.
+- Ücretsiz ve açık kaynak (MIT). Hesap yok.
 - Catail'in kedi temaları ve pati imleçleri; istersen Catail-SS'in kedisini ve dilini kendiliğinden kullanır.
 
 ## Ne yapar
