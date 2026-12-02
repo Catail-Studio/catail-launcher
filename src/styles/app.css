@@ -891,3 +891,32 @@ p {
   font-size: 13px;
   font-weight: 600;
 }
+
+/* The apps' own logos on the cards. */
+.logo-mark {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 3px 8px rgba(var(--shadow-rgb), 0.22));
+  transition: transform var(--normal) var(--ease-pop);
+}
+
+.card:hover .logo-mark {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.card--notReleased .logo-mark,
+.card--unknown .logo-mark {
+  filter: grayscale(0.6) opacity(0.7);
+}
+
+.brand h1 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.brand__icon {
+  width: 22px;
+  height: 22px;
+}

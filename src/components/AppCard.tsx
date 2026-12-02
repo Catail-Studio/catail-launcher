@@ -3,6 +3,7 @@ import { Download, ExternalLink, MoreHorizontal, Play, RefreshCw, Store, Trash2 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Lang } from "../i18n";
 import { formatSize, type Status } from "../lib/apps";
+import { iconOf } from "../lib/icons";
 import type { AppView, Progress } from "../lib/ipc";
 
 type Props = {
@@ -114,9 +115,13 @@ export function AppCard(props: Props) {
       data-app={app.id}
     >
       <div className="card__head">
-        <span className="mark" aria-hidden="true">
-          <span>{app.mark}</span>
-        </span>
+        {iconOf(app.id) ? (
+          <img className="logo-mark" src={iconOf(app.id)!} alt="" aria-hidden="true" />
+        ) : (
+          <span className="mark" aria-hidden="true">
+            <span>{app.mark}</span>
+          </span>
+        )}
         <div className="card__title">
           <h2>{app.name}</h2>
           <p className="card__status">

@@ -12,6 +12,7 @@ import { isCatTheme, wearCat } from "./lib/cats";
 import * as ipc from "./lib/ipc";
 import type { AppView, LauncherInfo, Progress, Release } from "./lib/ipc";
 import { load, save, type Settings } from "./lib/settings";
+import { iconOf } from "./lib/icons";
 import { loadPrefs, savePrefs, type InstallPrefs } from "./lib/installPrefs";
 
 const POLL_MS = 3000;
@@ -232,7 +233,10 @@ export function App() {
         <div className="brand">
           <span className="brand__logo" role="img" aria-label="Catail Studio" />
           <div>
-            <h1>Launcher</h1>
+            <h1>
+              <img className="brand__icon" src={iconOf("launcher")!} alt="" />
+              Launcher
+            </h1>
             <p className="muted">{t("app.subtitle")}</p>
           </div>
         </div>
