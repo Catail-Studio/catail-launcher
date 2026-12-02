@@ -28,7 +28,9 @@ function statusLine({ app, lang, t, status }: Props): string {
     case "updatable":
       return t("status.updatable", { from: app.installed?.version ?? "?", to: app.latest?.version ?? "?" });
     case "notInstalled":
-      return t("status.notInstalled", { version: app.latest?.version ?? "?", size: formatSize(app.latest?.size ?? 0, lang) });
+return app.latest?.size
+        ? t("status.notInstalled", { version: app.latest.version, size: formatSize(app.latest.size, lang) })
+        : t("status.notInstalledNoSize", { version: app.latest?.version ?? "?" });
     case "notReleased":
       return t("status.notReleased");
     case "busy":

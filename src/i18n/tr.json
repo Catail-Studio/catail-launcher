@@ -25,7 +25,8 @@
     "notInstalled": "Yüklü değil · v{version} · {size}",
     "notReleased": "Yakında",
     "unknown": "Bakılıyor…",
-    "running": "Açık"
+    "running": "Açık",
+    "notInstalledNoSize": "Yüklü değil · v{version}"
   },
   "action": {
     "open": "Aç",

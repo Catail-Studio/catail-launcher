@@ -25,7 +25,8 @@
     "notInstalled": "Not installed · v{version} · {size}",
     "notReleased": "Coming soon",
     "unknown": "Checking…",
-    "running": "Open"
+    "running": "Open",
+    "notInstalledNoSize": "Not installed · v{version}"
   },
   "action": {
     "open": "Open",

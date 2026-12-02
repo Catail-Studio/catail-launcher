@@ -101,8 +101,10 @@ pub async fn fetch(
         received: 0,
         total: None,
     });
-    let signature = match &release.signature_url {
-        Some(url) => Some(
+    // The signature that came with the release file, or the `.sig` next to the installer.
+    let signature = match (&release.signature, &release.signature_url) {
+        (Some(inline), _) => Some(inline.clone()),
+        (None, Some(url)) => Some(
             client
                 .get(url)
                 .send()
@@ -113,7 +115,7 @@ pub async fn fetch(
                 .await
                 .map_err(|e| format!("NETWORK: {e}"))?,
         ),
-        None => None,
+        (None, None) => None,
     };
     let checked = match (&signature, app.sha256.get(&release.file_name)) {
         (Some(sig), _) => verify::installer(&target, Proof::Signature(sig)),
