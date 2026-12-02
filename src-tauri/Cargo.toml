@@ -1,0 +1,49 @@
+[package]
+name = "catail-launcher"
+version = "0.1.0"
+description = "Installs, opens and updates Catail Studio's apps"
+authors = ["Umut Uğraşan"]
+license = "MIT"
+edition = "2021"
+publish = false
+
+[lib]
+name = "catail_launcher_lib"
+crate-type = ["rlib"]
+
+[features]
+# The Microsoft Store build: apps are installed and updated through the Store (Store Policies
+# 10.1.5), so this build never downloads or runs an installer itself.
+store = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Catalog, release lookups and downloads. Same TLS stack as Catail-SS and Convert.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+
+# Every installer and the catalog are checked before use: minisign signatures (the studio's
+# updater key) or SHA-256 sums from the signed catalog.
+minisign-verify = "0.2"
+base64 = "0.22"
+sha2 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+panic = "unwind"

@@ -1,0 +1,76 @@
+{
+  "app": {
+    "subtitle": "Stüdyonun bütün uygulamaları tek yerde",
+    "refresh": "Yeniden bak",
+    "theme": "Tema",
+    "language": "Dil",
+    "follow": "Catail-SS'in kedisini ve dilini kullan",
+    "standalone": "Her uygulama Launcher olmadan da çalışır.",
+    "privacy": "Gizlilik",
+    "site": "catailstudio.com",
+    "offline": "İnternete ulaşılamadı; yeni sürümler şimdilik görünmüyor.",
+    "storeNote": "Bu Store sürümü: uygulamalar Microsoft Store'dan kurulur ve güncellenir."
+  },
+  "cats": {
+    "orange": "Turuncu",
+    "gray": "Gri",
+    "white": "Beyaz",
+    "calico": "Üç renkli",
+    "black": "Siyah",
+    "plain": "Sade"
+  },
+  "status": {
+    "installed": "Yüklü · v{version}",
+    "updatable": "v{from} → v{to}",
+    "notInstalled": "Yüklü değil · v{version} · {size}",
+    "notReleased": "Yakında",
+    "unknown": "Bakılıyor…",
+    "running": "Açık"
+  },
+  "action": {
+    "open": "Aç",
+    "install": "Yükle",
+    "update": "Güncelle",
+    "uninstall": "Kaldır",
+    "page": "Sayfası",
+    "more": "Diğer",
+    "store": "Store'da aç",
+    "storeSoon": "Yakında Store'da",
+    "installAll": "Hepsini kur ({count})",
+    "updateAll": "Hepsini güncelle ({count})",
+    "cancel": "Vazgeç"
+  },
+  "stage": {
+    "download": "İndiriliyor",
+    "verify": "Doğrulanıyor",
+    "install": "Kuruluyor",
+    "remove": "Kaldırılıyor"
+  },
+  "confirm": {
+    "uninstallTitle": "{name} kaldırılsın mı?",
+    "uninstallBody": "Ayarların bilgisayarında kalır; yeniden kurarsan kaldığın yerden devam eder.",
+    "runningTitle": "{name} açık",
+    "runningBody": "Güncelleme sırasında kapanıp kurulumdan sonra yeniden açılacak. Kuyrukta bekleyenler varsa önce yapıştır.",
+    "runningUninstallBody": "Kaldırmadan önce kapatılacak."
+  },
+  "self": {
+    "available": "Launcher'ın yeni sürümü hazır: v{version}",
+    "update": "Güncelle ve yeniden aç"
+  },
+  "done": {
+    "installed": "{name} kuruldu.",
+    "updated": "{name} güncellendi.",
+    "uninstalled": "{name} kaldırıldı."
+  },
+  "error": {
+    "NETWORK": "İnternete ulaşılamadı. Bağlantını kontrol edip yeniden dene.",
+    "VERIFY": "İndirilen dosya stüdyonun imzasıyla eşleşmedi, kurulmadı.",
+    "UNVERIFIED": "Bu sürümün imzası yok; güvenlik için kurulmadı. Uygulamayı sitesinden indirebilirsin.",
+    "INSTALL": "Kurulum tamamlanamadı.",
+    "UNINSTALL": "Kaldırma tamamlanamadı.",
+    "NOT_RELEASED": "Bu uygulama henüz yayımlanmadı.",
+    "NOT_INSTALLED": "Uygulama bu bilgisayarda bulunamadı.",
+    "BUSY": "Bu uygulamada zaten bir iş sürüyor.",
+    "UNKNOWN": "Bir şeyler ters gitti."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "app": {
+    "subtitle": "All of the studio's apps in one place",
+    "refresh": "Check again",
+    "theme": "Theme",
+    "language": "Language",
+    "follow": "Use Catail-SS's cat and language",
+    "standalone": "Every app works without the launcher too.",
+    "privacy": "Privacy",
+    "site": "catailstudio.com",
+    "offline": "Couldn't reach the internet; new versions don't show for now.",
+    "storeNote": "This is the Store edition: apps are installed and updated from the Microsoft Store."
+  },
+  "cats": {
+    "orange": "Orange",
+    "gray": "Gray",
+    "white": "White",
+    "calico": "Calico",
+    "black": "Black",
+    "plain": "Plain"
+  },
+  "status": {
+    "installed": "Installed · v{version}",
+    "updatable": "v{from} → v{to}",
+    "notInstalled": "Not installed · v{version} · {size}",
+    "notReleased": "Coming soon",
+    "unknown": "Checking…",
+    "running": "Open"
+  },
+  "action": {
+    "open": "Open",
+    "install": "Install",
+    "update": "Update",
+    "uninstall": "Remove",
+    "page": "Its page",
+    "more": "More",
+    "store": "Open in Store",
+    "storeSoon": "Coming to the Store",
+    "installAll": "Install all ({count})",
+    "updateAll": "Update all ({count})",
+    "cancel": "Cancel"
+  },
+  "stage": {
+    "download": "Downloading",
+    "verify": "Checking",
+    "install": "Installing",
+    "remove": "Removing"
+  },
+  "confirm": {
+    "uninstallTitle": "Remove {name}?",
+    "uninstallBody": "Your settings stay on your computer; install it again and you pick up where you left off.",
+    "runningTitle": "{name} is open",
+    "runningBody": "It will close during the update and open again afterwards. If something waits in the queue, paste it first.",
+    "runningUninstallBody": "It will be closed before it is removed."
+  },
+  "self": {
+    "available": "A new launcher is ready: v{version}",
+    "update": "Update and reopen"
+  },
+  "done": {
+    "installed": "{name} is installed.",
+    "updated": "{name} is updated.",
+    "uninstalled": "{name} is removed."
+  },
+  "error": {
+    "NETWORK": "Couldn't reach the internet. Check your connection and try again.",
+    "VERIFY": "The download didn't match the studio's signature, so it wasn't installed.",
+    "UNVERIFIED": "This version has no signature, so it wasn't installed. You can download the app from its website.",
+    "INSTALL": "The installation didn't finish.",
+    "UNINSTALL": "Removing didn't finish.",
+    "NOT_RELEASED": "This app isn't released yet.",
+    "NOT_INSTALLED": "The app isn't on this computer.",
+    "BUSY": "Something is already running for this app.",
+    "UNKNOWN": "Something went wrong."
+  }
+}

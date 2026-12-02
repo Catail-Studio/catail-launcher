@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "updated": "2026-11-30",
+  "apps": [
+    {
+      "id": "catail",
+      "name": "Catail-SS",
+      "mark": "Ss",
+      "bridge": "catail",
+      "repo": "Catail-Studio/catail-ss",
+      "installer": "Catail_*_x64-setup.exe",
+      "uninstallKey": "Catail",
+      "exe": "catail.exe",
+      "storeId": null,
+      "page": { "tr": "https://catailstudio.com/catail/", "en": "https://catailstudio.com/en/catail/" },
+      "tagline": {
+        "tr": "Ekran görüntülerini, metinleri ve dosyaları sıraya diz, tek Ctrl+V ile hepsini yapıştır.",
+        "en": "Line up screenshots, texts and files, then paste them all with one Ctrl+V."
+      },
+      "sha256": {}
+    },
+    {
+      "id": "convert",
+      "name": "Catail Convert",
+      "mark": "C",
+      "bridge": "convert",
+      "repo": "Catail-Studio/catail-convert",
+      "installer": "Catail.Convert_*_x64-setup.exe",
+      "uninstallKey": "Catail Convert",
+      "exe": "catail-convert.exe",
+      "storeId": null,
+      "page": { "tr": "https://catailstudio.com/convert/", "en": "https://catailstudio.com/en/convert/" },
+      "tagline": {
+        "tr": "Görselleri, belgeleri, verileri ve arşivleri buluta yüklemeden dönüştür.",
+        "en": "Convert images, documents, data and archives without uploading them."
+      },
+      "sha256": {
+        "Catail.Convert_0.1.1_x64-setup.exe": "465d4907b51abcf8015c76aed97399ac44ea7bf6fa25cef3b262cad565ba1578"
+      }
+    },
+    {
+      "id": "pdf",
+      "name": "Catail PDF",
+      "mark": "P",
+      "bridge": "pdf",
+      "repo": "Catail-Studio/catail-pdf",
+      "installer": "Catail.PDF_*_x64-setup.exe",
+      "uninstallKey": "Catail PDF",
+      "exe": "catail-pdf.exe",
+      "storeId": null,
+      "page": { "tr": "https://catailstudio.com/pdf/", "en": "https://catailstudio.com/en/pdf/" },
+      "tagline": {
+        "tr": "PDF'leri bilgisayarında düzenle: sayfaları diz, birleştir, yaz, çiz, imzala.",
+        "en": "Edit PDFs on your computer: arrange, merge, write, draw and sign."
+      },
+      "sha256": {}
+    },
+    {
+      "id": "launcher",
+      "name": "Catail Launcher",
+      "mark": "L",
+      "bridge": "launcher",
+      "repo": "Catail-Studio/catail-launcher",
+      "installer": "Catail.Launcher_*_x64-setup.exe",
+      "uninstallKey": "Catail Launcher",
+      "exe": "catail-launcher.exe",
+      "storeId": null,
+      "self": true,
+      "page": { "tr": "https://catailstudio.com/", "en": "https://catailstudio.com/en/" },
+      "tagline": {
+        "tr": "Stüdyonun bütün uygulamaları tek yerde.",
+        "en": "All of the studio's apps in one place."
+      },
+      "sha256": {}
+    }
+  ]
+}
