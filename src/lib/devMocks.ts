@@ -92,6 +92,10 @@ export function installBrowserMocks() {
             selfUpdate: params.has("self") ? { version: "0.2.0", fileName: "x", size: 1 } : null,
             offline: params.has("offline"),
           };
+        case "default_install_dir":
+          return `C:\\Users\\you\\AppData\\Local\\${apps.find((a) => a.id === id)?.name.replace("-SS", "") ?? "App"}`;
+        case "check_install_dir":
+          return (args as { dir: string }).dir.toLowerCase().includes("program files") ? Promise.reject("NOT_WRITABLE") : null;
         case "studio_look":
           return { cat: null, language: null };
         case "install":

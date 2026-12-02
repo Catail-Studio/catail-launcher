@@ -40,7 +40,17 @@ export const openApp = (id: string) => invoke<void>("open_app", { id });
 export const openLink = (url: string) => invoke<void>("open_link", { url });
 export const studioLook = () => invoke<Look>("studio_look");
 export const announce = (cat: string, language: string) => invoke<void>("announce", { cat, language });
-export const installApp = (id: string) => invoke<AppView>("install", { id });
+export type InstallChoices = { dir: string | null; desktopShortcut: boolean; openAfter: boolean };
+
+/** Installs (choices for a new install) or updates (no choices: same folder, same shortcuts). */
+export const installApp = (id: string, choices?: InstallChoices) => invoke<AppView>("install", { id, choices: choices ?? null });
+export const defaultInstallDir = (id: string) => invoke<string>("default_install_dir", { id });
+export const checkInstallDir = (dir: string) => invoke<void>("check_install_dir", { dir });
+export async function pickFolder(defaultPath?: string): Promise<string | null> {
+  const { open } = await import("@tauri-apps/plugin-dialog");
+  const picked = await open({ directory: true, multiple: false, defaultPath });
+  return typeof picked === "string" ? picked : null;
+}
 export const uninstallApp = (id: string) => invoke<AppView>("uninstall", { id });
 export const updateSelf = () => invoke<void>("update_self");
 

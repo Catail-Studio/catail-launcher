@@ -28,6 +28,7 @@ pub fn run() {
                 let _ = window.set_focus();
             }
         }))
+        .plugin(tauri_plugin_dialog::init())
         .manage(commands::AppState::default())
         .invoke_handler(tauri::generate_handler![
             commands::launcher_info,
@@ -40,6 +41,8 @@ pub fn run() {
             commands::install,
             commands::uninstall,
             commands::update_self,
+            commands::default_install_dir,
+            commands::check_install_dir,
         ])
         .build(tauri::generate_context!())
         .expect("error while building Catail Launcher")

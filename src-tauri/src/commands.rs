@@ -240,6 +240,31 @@ pub fn open_link(url: String) -> Result<(), String> {
         .map_err(|e| e.to_string())
 }
 
+/// Where an app goes unless the person picks another folder: the installer's own default,
+/// `%LOCALAPPDATA%\<product name>`.
+#[tauri::command]
+pub fn default_install_dir(state: State<'_, AppState>, id: String) -> Result<String, String> {
+    let app = find_app(&state, &id)?;
+    let base = std::env::var_os("LOCALAPPDATA").ok_or("NO_LOCALAPPDATA")?;
+    Ok(std::path::PathBuf::from(base)
+        .join(&app.uninstall_key)
+        .display()
+        .to_string())
+}
+
+/// Checks a folder the person picked before anything is downloaded.
+#[cfg(not(feature = "store"))]
+#[tauri::command]
+pub fn check_install_dir(dir: String) -> Result<(), String> {
+    crate::install::check_folder(std::path::Path::new(dir.trim()))
+}
+
+#[cfg(feature = "store")]
+#[tauri::command]
+pub fn check_install_dir(_dir: String) -> Result<(), String> {
+    Err("STORE_BUILD".into())
+}
+
 #[derive(Serialize, Default)]
 pub struct Look {
     pub cat: Option<String>,
@@ -333,6 +358,7 @@ pub async fn install(
     app_handle: AppHandle,
     state: State<'_, AppState>,
     id: String,
+    choices: Option<crate::install::Choices>,
 ) -> Result<AppView, String> {
     use crate::install as inst;
 
@@ -342,6 +368,26 @@ pub async fn install(
     let release = release_for(&state, &client, &app).await?;
     let before = detect::installed(&app);
     let reopen = before.is_some() && detect::running(&app);
+    let choices = choices.unwrap_or_default();
+    // An update keeps its folder and shortcuts and reopens the app if it was open; a new
+    // install does what the person picked.
+    let run = if before.is_some() {
+        inst::Run {
+            update: true,
+            open_after: reopen,
+            ..Default::default()
+        }
+    } else {
+        if let Some(dir) = choices.dir.as_deref().filter(|d| !d.trim().is_empty()) {
+            inst::check_folder(std::path::Path::new(dir.trim()))?;
+        }
+        inst::Run {
+            update: false,
+            shortcut: choices.desktop_shortcut,
+            open_after: choices.open_after,
+            dir: choices.dir.clone(),
+        }
+    };
     let emit = |p: inst::Progress| {
         let _ = app_handle.emit(EVENT_PROGRESS, p);
     };
@@ -352,7 +398,7 @@ pub async fn install(
         received: 0,
         total: None,
     });
-    tauri::async_runtime::spawn_blocking(move || inst::run_installer(&file, reopen))
+    tauri::async_runtime::spawn_blocking(move || inst::run_installer(&file, &run))
         .await
         .map_err(|e| e.to_string())??;
     drop(_busy);
@@ -420,6 +466,7 @@ pub async fn install(
     _app_handle: AppHandle,
     _state: State<'_, AppState>,
     _id: String,
+    _choices: Option<serde_json::Value>,
 ) -> Result<AppView, String> {
     Err("STORE_BUILD".into())
 }

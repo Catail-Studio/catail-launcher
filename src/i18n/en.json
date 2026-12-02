@@ -71,6 +71,19 @@
     "NOT_RELEASED": "This app isn't released yet.",
     "NOT_INSTALLED": "The app isn't on this computer.",
     "BUSY": "Something is already running for this app.",
-    "UNKNOWN": "Something went wrong."
+    "UNKNOWN": "Something went wrong.",
+    "NOT_WRITABLE": "This folder can't be written to. Pick another one (Program Files needs an administrator)."
+  },
+  "install": {
+    "title": "Install {name}",
+    "titleAll": "Install {count} apps",
+    "where": "Where",
+    "change": "Change…",
+    "eachOwn": "Each app goes into its own folder inside this one.",
+    "useDefault": "Back to the default place",
+    "shortcut": "Put a shortcut on the desktop",
+    "openAfter": "Open it when it's installed",
+    "openAfterAll": "Open them all when they're installed",
+    "notWritable": "This folder can't be written to. Pick another one (Program Files needs an administrator)."
   }
 }

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { AppCard } from "./components/AppCard";
 import { ConfirmDialog, type ConfirmRequest } from "./components/ConfirmDialog";
+import { InstallDialog } from "./components/InstallDialog";
 import { ThemeMenu } from "./components/ThemeMenu";
 import { translate, type Lang } from "./i18n";
 import { errorCode, installable, statusOf, updatable } from "./lib/apps";
@@ -11,6 +12,7 @@ import { isCatTheme, wearCat } from "./lib/cats";
 import * as ipc from "./lib/ipc";
 import type { AppView, LauncherInfo, Progress, Release } from "./lib/ipc";
 import { load, save, type Settings } from "./lib/settings";
+import { loadPrefs, savePrefs, type InstallPrefs } from "./lib/installPrefs";
 
 const POLL_MS = 3000;
 const PRIVACY: Record<Lang, string> = {
@@ -31,6 +33,9 @@ export function App() {
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
   const [selfBusy, setSelfBusy] = useState(false);
+  /** Apps waiting for the "where, shortcut, open" questions before installing. */
+  const [asking, setAsking] = useState<AppView[] | null>(null);
+  const [installPrefs, setInstallPrefs] = useState<InstallPrefs>(loadPrefs);
   const lang = settings.lang;
   const t = useCallback((key: string, vars?: Record<string, string | number>) => translate(lang, key, vars), [lang]);
   const store = info.channel === "store";
@@ -141,11 +146,11 @@ export function App() {
   const failed = useCallback((error: unknown) => notify("error", t(`error.${errorCode(error)}`)), [notify, t]);
 
   const runInstall = useCallback(
-    async (app: AppView) => {
+    async (app: AppView, choices?: ipc.InstallChoices) => {
       const wasInstalled = !!app.installed;
       absorbOne({ ...app, busy: true });
       try {
-        const after = await ipc.installApp(app.id);
+        const after = await ipc.installApp(app.id, choices);
         absorbOne(after);
         notify("ok", t(wasInstalled ? "done.updated" : "done.installed", { name: app.name }));
       } catch (e) {
@@ -183,6 +188,8 @@ export function App() {
         action: t("action.update"),
         onYes: () => void runInstall(app),
       });
+    } else if (!app.installed) {
+      setAsking([app]);
     } else {
       void runInstall(app);
     }
@@ -197,9 +204,9 @@ export function App() {
       onYes: () => void runUninstall(app),
     });
 
-  const bulk = async (list: AppView[]) => {
+  const bulk = async (list: AppView[], choices?: Record<string, ipc.InstallChoices>) => {
     // One at a time: installers don't like company, and the cards fill in one by one.
-    for (const app of list) await runInstall(app);
+    for (const app of list) await runInstall(app, choices?.[app.id]);
   };
 
   const toInstall = useMemo(() => installable(apps), [apps]);
@@ -297,7 +304,7 @@ export function App() {
               </button>
             )}
             {toInstall.length > 1 && (
-              <button className="btn btn--accent" disabled={anyBusy} onClick={() => void bulk(toInstall)}>
+              <button className="btn btn--accent" disabled={anyBusy} onClick={() => setAsking(toInstall)}>
                 {t("action.installAll", { count: toInstall.length })}
               </button>
             )}
@@ -305,6 +312,21 @@ export function App() {
         )}
       </footer>
 
+      {asking && (
+        <InstallDialog
+          apps={asking}
+          prefs={installPrefs}
+          t={t}
+          onCancel={() => setAsking(null)}
+          onConfirm={(choices, prefs) => {
+            const list = asking;
+            setAsking(null);
+            setInstallPrefs(prefs);
+            savePrefs(prefs);
+            void bulk(list, choices);
+          }}
+        />
+      )}
       {confirm && <ConfirmDialog request={confirm} cancel={t("action.cancel")} onClose={() => setConfirm(null)} />}
       {toast && (
         <div key={toast.key} className={`toast toast--${toast.kind}`} role="status">

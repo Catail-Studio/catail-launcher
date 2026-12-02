@@ -71,6 +71,19 @@
     "NOT_RELEASED": "Bu uygulama henüz yayımlanmadı.",
     "NOT_INSTALLED": "Uygulama bu bilgisayarda bulunamadı.",
     "BUSY": "Bu uygulamada zaten bir iş sürüyor.",
-    "UNKNOWN": "Bir şeyler ters gitti."
+    "UNKNOWN": "Bir şeyler ters gitti.",
+    "NOT_WRITABLE": "Bu klasöre yazılamıyor. Başka bir klasör seç (Program Files yönetici izni ister)."
+  },
+  "install": {
+    "title": "{name} kurulsun",
+    "titleAll": "{count} uygulama kurulsun",
+    "where": "Nereye",
+    "change": "Değiştir…",
+    "eachOwn": "Her uygulama bu klasörün içinde kendi klasörüne kurulur.",
+    "useDefault": "Varsayılan yere dön",
+    "shortcut": "Masaüstüne kısayol koy",
+    "openAfter": "Kurulunca aç",
+    "openAfterAll": "Kurulunca hepsini aç",
+    "notWritable": "Bu klasöre yazılamıyor. Başka bir klasör seç (Program Files yönetici izni ister)."
   }
 }

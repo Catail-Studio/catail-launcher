@@ -131,14 +131,64 @@ pub async fn fetch(
     Ok(target)
 }
 
+/// What the person chose for a new install.
+#[derive(serde::Deserialize, Clone, Debug, Default, PartialEq)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Choices {
+    /// The folder to install into; the installer's own default when empty.
+    pub dir: Option<String>,
+    pub desktop_shortcut: bool,
+    pub open_after: bool,
+}
+
+/// How the installer is run: silent (`/S`), as an update (`/UPDATE`: same folder, no new
+/// shortcut), without a desktop shortcut (`/NS`), opening the app when done (`/R`), into a
+/// folder (`/D=`, which NSIS wants last and unquoted, spaces and all).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Run {
+    pub update: bool,
+    pub shortcut: bool,
+    pub open_after: bool,
+    pub dir: Option<String>,
+}
+
+impl Run {
+    pub fn args(&self) -> (Vec<&'static str>, Option<String>) {
+        let mut args = vec!["/S"];
+        if self.update {
+            args.push("/UPDATE");
+        } else if !self.shortcut {
+            args.push("/NS");
+        }
+        if self.open_after {
+            args.push("/R");
+        }
+        let dir = if self.update {
+            None
+        } else {
+            self.dir.clone().filter(|d| !d.trim().is_empty())
+        };
+        (
+            args,
+            dir.map(|d| format!("/D={}", d.trim().trim_end_matches(['\\', '/']))),
+        )
+    }
+}
+
 /// Runs a checked installer silently and waits for it. The studio's installers are per-user,
-/// so no administrator prompt. A running copy of the app is closed by the installer; `reopen`
-/// starts it again afterwards (`/R`).
-pub fn run_installer(path: &Path, reopen: bool) -> Result<(), String> {
+/// so no administrator prompt; a running copy of the app is closed by the installer.
+pub fn run_installer(path: &Path, run: &Run) -> Result<(), String> {
     let mut command = std::process::Command::new(path);
-    command.arg("/S");
-    if reopen {
-        command.arg("/R");
+    let (args, dir) = run.args();
+    command.args(args);
+    if let Some(dir) = dir {
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            command.raw_arg(dir);
+        }
+        #[cfg(not(windows))]
+        command.arg(dir);
     }
     let status = command.status().map_err(|e| format!("INSTALL: {e}"))?;
     let _ = fs::remove_file(path);
@@ -152,11 +202,33 @@ pub fn run_installer(path: &Path, reopen: bool) -> Result<(), String> {
     }
 }
 
+/// Whether the app can be installed into this folder: it exists or can be made, and a file can
+/// be written there (Program Files can't, without an administrator).
+pub fn check_folder(dir: &Path) -> Result<(), String> {
+    if !dir.is_absolute() {
+        return Err("NOT_WRITABLE".into());
+    }
+    let made = !dir.exists();
+    fs::create_dir_all(dir).map_err(|_| "NOT_WRITABLE".to_string())?;
+    let probe = dir.join(".catail-launcher-check");
+    let ok = fs::write(&probe, b"ok").is_ok();
+    let _ = fs::remove_file(&probe);
+    if made {
+        let _ = fs::remove_dir(dir);
+    }
+    if ok {
+        Ok(())
+    } else {
+        Err("NOT_WRITABLE".into())
+    }
+}
+
 /// Starts a checked installer and doesn't wait: for the launcher's own update, which has to
 /// quit so the installer can replace it.
 pub fn start_installer(path: &Path) -> Result<(), String> {
     std::process::Command::new(path)
-        .args(["/S", "/R"])
+        // An update: same folder, and no desktop shortcut the person may have removed.
+        .args(["/S", "/UPDATE", "/R"])
         .spawn()
         .map(|_| ())
         .map_err(|e| format!("INSTALL: {e}"))
@@ -189,6 +261,46 @@ mod tests {
     use super::*;
     use crate::{catalog, releases};
 
+    #[test]
+    fn builds_installer_arguments() {
+        let fresh = Run {
+            shortcut: true,
+            open_after: true,
+            dir: Some(r"D:\Uygulamalar\Catail PDF\".into()),
+            ..Default::default()
+        };
+        assert_eq!(
+            fresh.args(),
+            (
+                vec!["/S", "/R"],
+                Some(r"/D=D:\Uygulamalar\Catail PDF".to_string())
+            )
+        );
+        let quiet = Run {
+            dir: Some("  ".into()),
+            ..Default::default()
+        };
+        assert_eq!(quiet.args(), (vec!["/S", "/NS"], None));
+        // An update stays where it is and adds no shortcut.
+        let update = Run {
+            update: true,
+            open_after: true,
+            dir: Some(r"D:\x".into()),
+            ..Default::default()
+        };
+        assert_eq!(update.args(), (vec!["/S", "/UPDATE", "/R"], None));
+    }
+
+    #[test]
+    fn checks_folders() {
+        let dir = tempfile::tempdir().unwrap();
+        let inside = dir.path().join("Catail PDF");
+        assert!(check_folder(&inside).is_ok());
+        // Checking leaves nothing behind.
+        assert!(!inside.exists());
+        assert!(check_folder(Path::new("relative/path")).is_err());
+    }
+
     /// Downloads and checks real installers from GitHub without running them: Catail-SS by its
     /// minisign signature, Catail Convert 0.1.1 by the catalog's SHA-256. Needs the internet:
     /// `cargo test -- --ignored`.
@@ -200,8 +312,13 @@ mod tests {
             let c = catalog::built_in();
             for id in ["catail", "convert"] {
                 let app = c.app(id).unwrap();
-                let release = releases::latest(&client, app).await.unwrap().expect("released");
-                let file = fetch(&client, app, &release, &|_| {}).await.unwrap_or_else(|e| panic!("{id}: {e}"));
+                let release = releases::latest(&client, app)
+                    .await
+                    .unwrap()
+                    .expect("released");
+                let file = fetch(&client, app, &release, &|_| {})
+                    .await
+                    .unwrap_or_else(|e| panic!("{id}: {e}"));
                 assert!(file.is_file());
                 let _ = fs::remove_file(file);
             }
