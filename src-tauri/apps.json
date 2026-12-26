@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-26",
   "apps": [
     {
       "id": "catail",
@@ -52,6 +52,23 @@
       "tagline": {
         "tr": "PDF'leri bilgisayarında düzenle: sayfaları diz, birleştir, yaz, çiz, imzala.",
         "en": "Edit PDFs on your computer: arrange, merge, write, draw and sign."
+      },
+      "sha256": {}
+    },
+    {
+      "id": "nearroom",
+      "name": "Catail NearRoom",
+      "mark": "N",
+      "bridge": "nearroom",
+      "repo": "Catail-Studio/catail-nearroom",
+      "installer": "Catail.NearRoom_*_x64-setup.exe",
+      "uninstallKey": "Catail NearRoom",
+      "exe": "catail-nearroom.exe",
+      "storeId": null,
+      "page": { "tr": "https://catailstudio.com/nearroom/", "en": "https://catailstudio.com/en/nearroom/" },
+      "tagline": {
+        "tr": "Oda aç, linki gönder: ekranını ve videoları akıcı şekilde birlikte izleyin.",
+        "en": "Open a room, send the link, and watch your screen or a video together, smoothly."
       },
       "sha256": {}
     },

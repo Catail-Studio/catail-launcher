@@ -56,6 +56,22 @@ const apps: AppView[] = [
     checked: true,
     busy: false,
   },
+  {
+    id: "nearroom",
+    name: "Catail NearRoom",
+    mark: "N",
+    tagline: {
+      tr: "Oda aç, linki gönder: ekranını ve videoları akıcı şekilde birlikte izleyin.",
+      en: "Open a room, send the link, and watch your screen or a video together, smoothly.",
+    },
+    page: { tr: "https://catailstudio.com/", en: "https://catailstudio.com/en/" },
+    storeId: null,
+    installed: { version: "0.1.0", exe: "C:/Catail NearRoom/catail-nearroom.exe" },
+    running: false,
+    latest: null,
+    checked: true,
+    busy: false,
+  },
 ];
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
