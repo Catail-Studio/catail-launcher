@@ -57,8 +57,8 @@ const apps: AppView[] = [
     busy: false,
   },
   {
-    id: "nearroom",
-    name: "Catail NearRoom",
+    id: "watch",
+    name: "Catail Watch",
     mark: "N",
     tagline: {
       tr: "Oda aç, linki gönder: ekranını ve videoları akıcı şekilde birlikte izleyin.",
@@ -66,7 +66,7 @@ const apps: AppView[] = [
     },
     page: { tr: "https://catailstudio.com/", en: "https://catailstudio.com/en/" },
     storeId: null,
-    installed: { version: "0.1.0", exe: "C:/Catail NearRoom/catail-nearroom.exe" },
+    installed: { version: "0.1.0", exe: "C:/Catail Watch/catail-watch.exe" },
     running: false,
     latest: null,
     checked: true,

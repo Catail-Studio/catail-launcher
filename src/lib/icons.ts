@@ -3,9 +3,9 @@
 import catail from "../assets/apps/catail.png";
 import convert from "../assets/apps/convert.png";
 import launcher from "../assets/apps/launcher.png";
-import nearroom from "../assets/apps/nearroom.png";
+import watch from "../assets/apps/watch.png";
 import pdf from "../assets/apps/pdf.png";
 
-const ICONS: Record<string, string> = { catail, convert, pdf, nearroom, launcher };
+const ICONS: Record<string, string> = { catail, convert, pdf, watch, launcher };
 
 export const iconOf = (id: string): string | null => ICONS[id] ?? null;

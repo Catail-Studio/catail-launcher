@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "apps": [
     {
       "id": "catail",
@@ -56,16 +56,16 @@
       "sha256": {}
     },
     {
-      "id": "nearroom",
-      "name": "Catail NearRoom",
-      "mark": "N",
-      "bridge": "nearroom",
-      "repo": "Catail-Studio/catail-nearroom",
-      "installer": "Catail.NearRoom_*_x64-setup.exe",
-      "uninstallKey": "Catail NearRoom",
-      "exe": "catail-nearroom.exe",
+      "id": "watch",
+      "name": "Catail Watch",
+      "mark": "W",
+      "bridge": "watch",
+      "repo": "Catail-Studio/catail-watch",
+      "installer": "Catail.Watch_*_x64-setup.exe",
+      "uninstallKey": "Catail Watch",
+      "exe": "catail-watch.exe",
       "storeId": null,
-      "page": { "tr": "https://catailstudio.com/nearroom/", "en": "https://catailstudio.com/en/nearroom/" },
+      "page": { "tr": "https://catailstudio.com/watch/", "en": "https://catailstudio.com/en/watch/" },
       "tagline": {
         "tr": "Oda aç, linki gönder: ekranını ve videoları akıcı şekilde birlikte izleyin.",
         "en": "Open a room, send the link, and watch your screen or a video together, smoothly."

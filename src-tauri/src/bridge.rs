@@ -1,4 +1,4 @@
-//! The Catail Studio bridge: how the studio's apps (Catail-SS, Convert, PDF, NearRoom and the
+//! The Catail Studio bridge: how the studio's apps (Catail-SS, Convert, PDF, Watch and the
 //! launcher) find each other on this computer and hand work over. Entirely local and offline:
 //!
 //! - Each app keeps `%LOCALAPPDATA%\Catail Studio\bridge\<app>.json` up to date: its version,
@@ -21,7 +21,7 @@ use serde::{Deserialize, Serialize};
 pub const CATAIL: &str = "catail";
 pub const CONVERT: &str = "convert";
 pub const PDF: &str = "pdf";
-pub const NEARROOM: &str = "nearroom";
+pub const WATCH: &str = "watch";
 pub const LAUNCHER: &str = "launcher";
 
 /// Catail: add these files to the queue.
@@ -138,7 +138,7 @@ fn default_exe(app: &str) -> Option<PathBuf> {
         CATAIL => base.join("Catail").join("catail.exe"),
         CONVERT => base.join("Catail Convert").join("catail-convert.exe"),
         PDF => base.join("Catail PDF").join("catail-pdf.exe"),
-        NEARROOM => base.join("Catail NearRoom").join("catail-nearroom.exe"),
+        WATCH => base.join("Catail Watch").join("catail-watch.exe"),
         LAUNCHER => base.join("Catail Launcher").join("catail-launcher.exe"),
         _ => return None,
     })
